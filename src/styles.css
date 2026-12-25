@@ -1,48 +1,67 @@
 * { box-sizing: border-box; }
-:root { font-family: Georgia, 'Times New Roman', serif; color: #e2e8f0; background: #1e293b; }
-body { margin: 0; overflow: hidden; }
-button { font: inherit; }
-.viewport { width: 100vw; height: 100vh; overflow-x: auto; overflow-y: hidden; position: relative; cursor: grab; scrollbar-width: thin; scrollbar-color: #64748b #1e293b; }
-.viewport:active { cursor: grabbing; }
-.world { width: 350vw; height: 100vh; position: relative; overflow: hidden; background: linear-gradient(#1e293b, #334155 72%, #e2e8f0 72%); }
-.snow { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
-.hud { position: fixed; z-index: 40; left: 18px; top: 16px; display: flex; gap: 8px; align-items: center; font: 12px/1.2 Georgia, serif; color: #f1f5f9; background: rgba(30,41,59,.78); border-radius: 999px; padding: 7px 8px 7px 11px; }
-.hud button { border: 0; background: transparent; color: inherit; cursor: pointer; width: 24px; }
-.scroll-hint { position: fixed; z-index: 40; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 12px; letter-space: .08em; color: #475569; animation: hint 3s both; }
-@keyframes hint { 0%,70% { opacity: 1 } 100% { opacity: 0 } }
-.sky { position: absolute; inset: 0 0 28% 0; }
-.mountains { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; }
-.moon { position: absolute; z-index: 2; left: 14%; top: 10%; width: 70px; height: 70px; border: 0; border-radius: 50%; background: #f8fafc; box-shadow: 0 0 0 8px rgba(248,250,252,.04); }
-.star { position: absolute; color: #cbd5e1; opacity: .65; }
-.s1 { left: 29%; top: 15%; }.s2 { left: 53%; top: 8%; }
-.midground { position: absolute; left: 0; width: 100%; height: 55%; bottom: 20%; z-index: 4; }
-.pine-wrap { position: absolute; bottom: 0; width: 130px; height: 260px; border: 0; background: none; padding: 0; transform-origin: bottom; cursor: pointer; }
-.pine { width: 100%; height: 100%; filter: drop-shadow(0 8px 5px rgba(15,23,42,.2)); }
-.snow-burst { position: absolute; left: 48%; top: 23%; width: 8px; height: 8px; border-radius: 50%; background: #f8fafc; box-shadow: 18px -8px #fff, -20px 6px #fff, 30px 12px #fff, -5px 22px #fff; animation: burst .5s ease-out forwards; }
-@keyframes burst { to { transform: translateY(-35px) scale(2); opacity: 0 } }
-.house { position: absolute; bottom: 0; width: 240px; height: 210px; }
-.house svg { width: 100%; height: 100%; filter: drop-shadow(0 12px 8px rgba(15,23,42,.18)); }
-.window-button,.secret-window { position: absolute; border: 0; width: 48px; height: 52px; background: transparent; cursor: pointer; }
-.secret-window { width: 20px; height: 20px; background: rgba(251,191,36,.12); }
-.chimney-button { position: absolute; border: 0; width: 24px; height: 55px; background: transparent; cursor: pointer; }
-.foreground { position: absolute; z-index: 8; left: 0; bottom: 0; width: 100%; height: 27%; background: #e2e8f0; box-shadow: inset 0 28px 40px rgba(148,163,184,.22); }
-.snowbank { position:absolute; bottom: 20%; height: 90px; background: #f1f5f9; border-radius: 50% 50% 0 0; }
-.b1 { left: 0; width: 38%; }.b2 { right: 10%; width: 44%; }
-.snowman-zone { position:absolute; left:31%; bottom:0; width:620px; height:330px; touch-action:none; cursor:grab; }
-.snow-ground { position:absolute; left:0; right:0; bottom:0; max-height:58px; background:#f8fafc; border-radius:55% 55% 0 0 / 28% 28% 0 0; box-shadow:0 -8px 18px rgba(148,163,184,.12); }
-.snow-instruction { position:absolute; left:35px; bottom:58px; margin:0; color:#64748b; font:italic 12px Georgia,serif; pointer-events:none; }
-.falling-snow { position:absolute; inset:-70px 0 35px; overflow:hidden; pointer-events:none; }
-.falling-snow i { --x:50%; --delay:0s; --speed:5s; position:absolute; left:var(--x); top:-12px; width:4px; height:4px; border-radius:50%; background:#fff; opacity:.8; animation:snowfall var(--speed) var(--delay) linear infinite; }
-@keyframes snowfall { to { transform:translate(34px,390px); } }
-.physics-ball { position:absolute; z-index:5; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle at 32% 27%,#fff 0 20%,#f8fafc 58%,#cbd5e1 100%); box-shadow:5px 9px 13px rgba(51,65,85,.18); pointer-events:none; }
-.snow-mount { position:absolute; z-index:4; left:260px; bottom:0; width:150px; height:58px; border-radius:80% 80% 0 0; background:#f8fafc; animation:mount .35s ease-out; }
-@keyframes mount { from { transform:scaleY(.15); transform-origin:bottom } }
-.physics-nose { position:absolute; z-index:8; left:300px; bottom:90px; width:38px; height:11px; background:#ea7c39; clip-path:polygon(0 15%,100% 50%,0 85%); }
-.physics-arms:before,.physics-arms:after { content:''; position:absolute; z-index:7; width:72px; height:5px; background:#5c4033; bottom:95px; }
-.physics-arms:before { left:238px; transform:rotate(-25deg); }.physics-arms:after { left:335px; transform:rotate(25deg); }
-.physics-scarf { position:absolute; z-index:9; left:270px; bottom:75px; width:100px; height:18px; background:#a33d32; border-radius:4px; }
-.gift { position:absolute; bottom:25%; width:70px; height:60px; border:0; background:transparent; cursor:pointer; }
-.gift-box { position:absolute; bottom:0; width:58px; height:48px; left:6px; background:#a16207; border:3px solid #78350f; }
-.gift-box:after { content:''; position:absolute; left:23px; width:8px; height:100%; background:#e2e8f0; }
-.gift-lid { position:absolute; z-index:2; bottom:44px; width:66px; height:14px; left:2px; background:#b45309; border:2px solid #78350f; }
-.gift-surprise { position:absolute; z-index:3; left:31px; bottom:30px; color:#fbbf24; font-size:28px; }
+
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+
+body { background: #26364d; }
+
+.scene-viewport {
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.scene { position: relative; width: 100vw; height: 100vh; min-height: 420px; }
+
+.scene-canvas { display: block; width: 100%; height: 100%; cursor: default; touch-action: manipulation; }
+
+.snow-control {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  left: 18px;
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(248,250,252,.7);
+  border-radius: 999px;
+  background: rgba(248,250,252,.88);
+  color: #475569;
+  box-shadow: 0 3px 14px rgba(15,23,42,.16);
+  font: 11px Georgia, 'Times New Roman', serif;
+}
+
+.snow-control input {
+  width: 110px;
+  accent-color: #64748b;
+  cursor: pointer;
+}
+
+.snow-control small {
+  font-size: 9px;
+  opacity: .72;
+}
+
+.scene-status {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(51,65,85,.72);
+  font: italic 11px Georgia, 'Times New Roman', serif;
+  pointer-events: none;
+  opacity: .8;
+}
+
+.scene-status i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+
+@media (max-width: 700px) {
+  .scene-viewport { overflow-x: auto; overflow-y: hidden; }
+  .scene { width: 760px; flex: 0 0 760px; }
+  .scene-status { right: 10px; bottom: 8px; font-size: 10px; }
+  .snow-control { left: 10px; top: 10px; }
+}
