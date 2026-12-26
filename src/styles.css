@@ -282,6 +282,7 @@ body { background: #26364d; }
 .next-page .reaction-circle { background:#b91c1c; }
 .next-page .reaction-circle.running { background:#16a34a; transform:scale(1.03); }
 .reaction-live { min-height:24px; font-size:20px; }
+.reaction-rule { margin:0; color:#e2e8f0; font-size:13px; }
 .reaction-controls { height:76px; display:grid; justify-items:center; align-content:start; gap:8px; }
 .reaction-instruction { height:24px; color:#f8fafc; font-size:14px; }
 .reaction-button { border:0; border-radius:999px; padding:14px 24px; background:#f8fafc; color:#334155; font-size:16px; cursor:pointer; }

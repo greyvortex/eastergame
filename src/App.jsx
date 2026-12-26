@@ -167,6 +167,7 @@ function ReactionGame({ onNext }) {
   return (
     <section className="reaction-page">
       <h1>Reaction timer</h1>
+      <p className="reaction-rule">Press within 300 ms to earn the egg.</p>
       <button
         className={`reaction-circle ${mode}`}
         onClick={press}
@@ -381,6 +382,7 @@ function Scene() {
     {nextPage === 'next' && (
       <main className="next-page">
         <h1>Happy New Year!</h1>
+        <p>Wishing you a bright and cozy new year.</p>
       </main>
     )}
     <div className="scene-viewport" ref={sceneViewportRef} style={{ display: nextPage ? 'none' : 'block' }}>
