@@ -211,8 +211,13 @@ function Scene() {
 
   useEffect(() => {
     const navigate = event => {
-      if (event.detail === 'scene') setNextPage(null)
-      else setNextPage(event.detail)
+      if (event.detail === 'scene') {
+        setNextPage(null)
+        setEggCollected(false)
+        setSpawnedEgg(false)
+      } else {
+        setNextPage(event.detail)
+      }
     }
     window.addEventListener('egg-navigate', navigate)
     return () => window.removeEventListener('egg-navigate', navigate)
@@ -360,33 +365,25 @@ function Scene() {
     setEggCollected(true)
   }
 
-  if (nextPage === 'cards') {
-    return (
+  return (
+    <>
+    {nextPage === 'cards' && (
       <main className="next-page">
         <h1>Find the matching snowmen</h1>
         <SnowmanCards onNext={() => setNextPage('reaction')} />
       </main>
-    )
-  }
-
-  if (nextPage === 'reaction') {
-    return (
+    )}
+    {nextPage === 'reaction' && (
       <main className="next-page">
         <ReactionGame onNext={() => setNextPage('next')} />
       </main>
-    )
-  }
-
-  if (nextPage === 'next') {
-    return (
+    )}
+    {nextPage === 'next' && (
       <main className="next-page">
         <h1>Happy New Year!</h1>
       </main>
-    )
-  }
-
-  return (
-    <div className="scene-viewport" ref={sceneViewportRef}>
+    )}
+    <div className="scene-viewport" ref={sceneViewportRef} style={{ display: nextPage ? 'none' : 'block' }}>
     {showRules && (
       <div className="rules-backdrop" role="dialog" aria-modal="true">
         <section className="rules-card">
@@ -395,6 +392,7 @@ function Scene() {
           <p>Explore the cozy clearing, open gifts, and follow any unusual sparkles. There is one easter egg in this scene.</p>
           <button onClick={() => {
             setShowRules(false)
+            window.dispatchEvent(new CustomEvent('start-music'))
             if (window.matchMedia('(max-width: 700px)').matches) setMobileHint('swipe')
           }}>Begin exploring</button>
         </section>
@@ -487,6 +485,7 @@ function Scene() {
       </div>
     </main>
     </div>
+    </>
   )
 }
 
@@ -500,15 +499,18 @@ export default function App() {
     audio.volume = 0.32
     audio.loop = true
     const startMusic = () => audio.play().catch(() => {})
+    const startMusicEvent = () => startMusic()
     const ensureLoop = () => {
       if (audio.ended || audio.paused) audio.play().catch(() => {})
     }
     audio.addEventListener('ended', ensureLoop)
+    window.addEventListener('start-music', startMusicEvent)
     startMusic()
     window.addEventListener('pointerdown', startMusic, { once: true })
     window.addEventListener('keydown', startMusic, { once: true })
     return () => {
       audio.removeEventListener('ended', ensureLoop)
+      window.removeEventListener('start-music', startMusicEvent)
       window.removeEventListener('pointerdown', startMusic)
       window.removeEventListener('keydown', startMusic)
     }

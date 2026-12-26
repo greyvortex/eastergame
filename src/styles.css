@@ -1,5 +1,12 @@
 * { box-sizing: border-box; }
 
+html, body, button, canvas, input {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+button, input { touch-action:manipulation; }
+
 html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
 body { background: #26364d; }
