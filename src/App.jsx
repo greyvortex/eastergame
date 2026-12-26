@@ -73,7 +73,7 @@ function SnowmanCards({ onNext }) {
     setTarget(current => chooseTarget(current))
     setScore(current => {
       const next = current + 1
-      if (next >= 5) {
+      if (next >= 10) {
         setStatus('finished')
         setEggWon(true)
         collectEgg('winter-page-2')
@@ -86,7 +86,7 @@ function SnowmanCards({ onNext }) {
     <section className="snowman-game">
       <div className="game-status">
         <span>{status === 'playing' ? `${timeLeft.toFixed(1)}s` : status === 'finished' ? 'Finished' : 'Ready'}</span>
-        <span>{score}/5</span>
+        <span>{score}/10</span>
         <span>Best: {highScore}</span>
       </div>
       {status === 'idle' && <button className="game-start" onClick={startGame}>Start</button>}
@@ -95,9 +95,9 @@ function SnowmanCards({ onNext }) {
           {eggWon ? <>
             <h2>Egg earned</h2>
             <img className="reward-eggs" src={assets.eggs[3]} alt="Earned easter egg" />
-            <p>You hit 5 cards in time.</p>
+            <p>You hit 10 cards in time.</p>
             <button onClick={onNext}>Next game</button>
-          </> : <><h2>Try again</h2><p>Reach 5 cards in 5 seconds.</p></>}
+          </> : <><h2>Try again</h2><p>Reach 10 cards in 5 seconds.</p></>}
           <button onClick={startGame}>Play again</button>
         </div>
       )}
@@ -148,7 +148,7 @@ function ReactionGame({ onNext }) {
       setElapsed(ms)
       setLiveMs(ms)
       setMode('stopped')
-      if (ms <= 400) collectEgg('reaction-page-3')
+      if (ms <= 300) collectEgg('reaction-page-3')
       return
     }
     window.clearTimeout(waitTimerRef.current)
@@ -163,7 +163,7 @@ function ReactionGame({ onNext }) {
     }, wait)
   }
 
-  const won = elapsed !== null && elapsed <= 400
+  const won = elapsed !== null && elapsed <= 300
   return (
     <section className="reaction-page">
       <h1>Reaction timer</h1>
